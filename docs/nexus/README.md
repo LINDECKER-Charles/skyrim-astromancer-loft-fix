@@ -34,7 +34,7 @@ En-tête : `docs/images/nexus-header.jpg`. Galerie, dans l'ordre :
 | 2 | `street.jpg` | Illustration: seen from the street, before and with the patch. |
 | 3 | `door.jpg` | Illustration: the loft door, before and with the patch. |
 | 4 | `garden.jpg` | Illustration: the garden from above, before and with the patch. |
-| 5 | `gate.jpg` | Illustration: the gate and the loft door. |
+| 5 | `gate.jpg` | Illustration: the gate, the paved path and the loft door. |
 
 Une capture en jeu remplace le rendu du même sujet, et sa légende perd « Illustration: ».
 
