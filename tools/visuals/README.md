@@ -23,7 +23,7 @@ Needs:
 |---|---|---|
 | 1 | `SceneExport/` | resolves the references and the landscape of an area over a load order, copies the meshes and textures they name into `work/` |
 | 2 | `scene3d.py` | run by Blender: assembles the scene, opens the doors that are open by default, renders the shots |
-| 3 | `compose.py` | before / with the patch, titles, "not an in-game screenshot" notice |
+| 3 | `compose.py` | before / with the fix, titles, "not an in-game screenshot" notice |
 
 `shots.json` holds the area, the sun and the cameras, in game units. A shot with `"scenes": ["after"]` is rendered with the
 patch only.
