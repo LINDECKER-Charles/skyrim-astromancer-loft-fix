@@ -1,5 +1,7 @@
 # Publication sur Nexus Mods
 
+Brouillon : <https://www.nexusmods.com/games/skyrimspecialedition/mods/204917/edit/general>, non publié.
+
 Tout ce qui va dans le formulaire « Upload a mod ». Les textes destinés aux joueurs sont en anglais.
 
 ## Champs
@@ -39,6 +41,7 @@ Une capture en jeu remplace le rendu du même sujet, et sa légende perd « Illu
 ## Avant de publier
 
 - [ ] Accord de jkrojmal pour le patch (`permissions.md`).
+- [ ] Onglet *Permissions*, question « Third-party content » : laissée vide, à remplir après cet accord.
 - [ ] Page relue dans l'aperçu Nexus : images, liens, prérequis.
 - [ ] Après publication : commentaire sur la page de JK's Skyrim, lien Nexus dans les README.
 
