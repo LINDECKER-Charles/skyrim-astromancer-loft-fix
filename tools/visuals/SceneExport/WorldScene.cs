@@ -78,12 +78,9 @@ internal sealed partial class WorldScene(LoadOrder order, string worldspace, Dis
     private static bool IsInitiallyDisabled(IPlacedGetter placed) =>
         (placed.MajorRecordFlagsRaw & (int)SkyrimMajorRecord.SkyrimMajorRecordFlag.InitiallyDisabled) != 0;
 
+    /// <summary>A reference with an enable parent takes its state from it: its own flag only counts without one.</summary>
     private bool IsEnabled(IPlacedGetter placed, int depth = 0)
     {
-        if (IsInitiallyDisabled(placed))
-        {
-            return false;
-        }
         var parent = placed switch
         {
             IPlacedObjectGetter o => o.EnableParent,
@@ -92,7 +89,7 @@ internal sealed partial class WorldScene(LoadOrder order, string worldspace, Dis
         };
         if (parent is null || depth >= ParentDepth)
         {
-            return true;
+            return !IsInitiallyDisabled(placed);
         }
         bool parentEnabled;
         if (parent.Reference.FormKey == PlayerRef)
@@ -105,7 +102,7 @@ internal sealed partial class WorldScene(LoadOrder order, string worldspace, Dis
         }
         else
         {
-            return true;
+            return !IsInitiallyDisabled(placed);
         }
         return parentEnabled != parent.Flags.HasFlag(EnableParent.Flag.SetEnableStateToOppositeOfParent);
     }
