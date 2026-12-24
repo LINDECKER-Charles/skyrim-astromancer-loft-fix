@@ -1,0 +1,2 @@
+# skyrim-astromancer-loft-fix
+
