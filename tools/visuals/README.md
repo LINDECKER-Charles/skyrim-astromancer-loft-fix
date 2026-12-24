@@ -6,8 +6,9 @@ game and mods, then captioned. Two commands:
     python -I tools/visuals/scenes.py       # export both load orders, assemble them, render the shots into work/scenes/frames/
     python -I tools/visuals/compose.py      # labels and titles, into docs/images/
 
-`scenes.py --draft` renders small and quick into `work/scenes/drafts/`; `--only street,door` limits the shots;
-`--skip-export` and `--skip-build` reuse what is in `work/`; `--threads N` and `--device gpu` change the load on the machine.
+`scenes.py --draft` renders small and quick into `work/scenes/drafts/`; `--only street,door` limits the shots,
+`--scene before` the load orders; `--skip-export` and `--skip-build` reuse what is in `work/`; `--threads N` and
+`--device gpu` change the load on the machine.
 Blender does not start while memory is short: a game left running may need it.
 
 Needs:
