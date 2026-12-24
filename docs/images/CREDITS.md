@@ -18,8 +18,8 @@ light are the same.
 
 Differences with the game: light, sky and weather are those of the renderer, there is no grass and there are no characters.
 
-The two emblems, a telescope and a village, were drawn for this patch. They are not logos of Astronomer's Loft nor of JK's
-Skyrim.
+The emblems were drawn for this patch: a gateway with a star for the patch itself, a telescope and a village for the two mods.
+They are not logos of Astronomer's Loft nor of JK's Skyrim.
 
 No file of the game or of the mods is in this repository, not even in converted form: the tools copy what they need into the
 gitignored `work/` folder. The meshes and textures shown belong to Bethesda Game Studios and to their authors. Skyrim is a
