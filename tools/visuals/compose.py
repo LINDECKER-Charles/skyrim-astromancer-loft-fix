@@ -23,7 +23,6 @@ BEFORE, AFTER = (213, 94, 0), (0, 158, 115)
 
 NOTICE = "Rendered in Blender from the game's and the mods' files, not an in-game screenshot"
 TITLE = "Garden Gate"
-SUBTITLE = "Astronomer's Loft + JK's Skyrim"
 GAP = 12
 
 
@@ -66,16 +65,75 @@ def compare(shot):
     return notice(image)
 
 
-def titled(shot, centre, size):
-    """The view with the title, `centre` and `size` relative to the picture."""
-    image = frame("after", shot)
+def star(draw, x, y, radius):
+    waist = radius * 0.22
+    draw.polygon([(x, y - radius), (x + waist, y - waist), (x + radius, y), (x + waist, y + waist),
+                  (x, y + radius), (x - waist, y + waist), (x - radius, y), (x - waist, y - waist)], fill=GOLD)
+
+
+def telescope(draw):
+    for start, end, width in (((270, 585), (440, 487), 75), ((410, 505), (700, 338), 125), ((715, 330), (745, 312), 165)):
+        draw.line((*start, *end), fill=GOLD, width=width)
+    for foot in (320, 470, 620):
+        draw.line((470, 520, foot, 800), fill=GOLD, width=28)
+    for x, y, radius in ((330, 300, 85), (510, 215, 50), (750, 570, 50)):
+        star(draw, x, y, radius)
+
+
+def village(draw):
+    for x in (255, 745):
+        draw.polygon([(x - 85, 740), (x - 85, 600), (x, 490), (x + 85, 600), (x + 85, 740)], fill=GOLD)
+        draw.line((x - 125, 625, x + 18, 440), fill=GOLD, width=26)
+        draw.line((x + 125, 625, x - 18, 440), fill=GOLD, width=26)
+    draw.polygon([(350, 740), (350, 520), (500, 335), (650, 520), (650, 740)], fill=GOLD, outline=DARK, width=12)
+    draw.polygon([(445, 740), (445, 600), (500, 555), (555, 600), (555, 740)], fill=DARK)
+    draw.line((285, 565, 535, 235), fill=GOLD, width=42)
+    draw.line((715, 565, 465, 235), fill=GOLD, width=42)
+    draw.line((150, 755, 850, 755), fill=GOLD, width=26)
+
+
+# Emblems drawn for this patch: neither mod has a logo, and the pictures of their pages belong to their authors.
+MODS = (("Astronomer's Loft", telescope), ("JK's Skyrim", village))
+
+
+def paste_emblem(image, motif, centre, size):
+    """A gold motif in a ring, drawn on a 1000-unit square, then reduced."""
+    emblem = Image.new("RGBA", (1000, 1000))
+    draw = ImageDraw.Draw(emblem)
+    draw.ellipse((20, 20, 980, 980), fill=(*DARK, 215), outline=GOLD, width=22)
+    draw.ellipse((60, 60, 940, 940), outline=(*GOLD, 130), width=7)
+    motif(draw)
+    emblem = emblem.resize((size, size), Image.LANCZOS)
+    image.paste(emblem, (round(centre[0] - size / 2), round(centre[1] - size / 2)), emblem)
+
+
+def write(image, position, text, size, anchor):
+    font = ImageFont.truetype(TITLE_FONT, round(size))
+    ImageDraw.Draw(image).text(position, text, font=font, anchor=anchor, fill=WHITE)
+
+
+def cover():
+    """The gate with the title on the roof and one mod on each pillar; the path stays clear."""
+    image = frame("after", "gate")
     width, height = image.size
-    x, y, title = width * centre[0], height * centre[1], round(height * size)
-    half = title * 3.6
-    image = shade(image, (x - half, y - title * 1.1, x + half, y + title * 1.35), 175)
-    draw = ImageDraw.Draw(image)
-    draw.text((x, y), TITLE, font=ImageFont.truetype(TITLE_FONT, title), anchor="mm", fill=WHITE)
-    draw.text((x, y + title * 0.95), SUBTITLE, font=ImageFont.truetype(TEXT_FONT, round(title * 0.42)), anchor="mm", fill=GOLD)
+    image = shade(image, (width * 0.2, 0, width * 0.8, height * 0.15), 190)
+    write(image, (width / 2, height * 0.095), TITLE, height * 0.125, "mm")
+    for (name, motif), x in zip(MODS, (width * 0.193, width * 0.706)):
+        image = shade(image, (x - width * 0.115, height * 0.52, x + width * 0.115, height * 0.86), 190)
+        paste_emblem(image, motif, (x, height * 0.625), round(height * 0.23))
+        write(image, (x, height * 0.80), name, height * 0.048, "mm")
+    return notice(image)
+
+
+def banner():
+    image = frame("after", "banner")
+    width, height = image.size
+    image = shade(image, (-width * 0.1, -height * 0.2, width * 0.40, height * 1.2), 190)
+    left, size = width * 0.045, round(height * 0.22)
+    write(image, (left, height * 0.23), TITLE, height * 0.19, "lm")
+    for (name, motif), y in zip(MODS, (height * 0.505, height * 0.765)):
+        paste_emblem(image, motif, (left + size / 2, y), size)
+        write(image, (left + size + height * 0.05, y), name, height * 0.092, "lm")
     return notice(image)
 
 
@@ -84,8 +142,8 @@ IMAGES = {
     "door": lambda: compare("door"),
     "garden": lambda: compare("garden"),
     "gate": lambda: notice(frame("after", "gate")),
-    "nexus-cover": lambda: titled("gate", (0.5, 0.8), 0.11),
-    "banner": lambda: titled("banner", (0.22, 0.44), 0.17),
+    "nexus-cover": cover,
+    "banner": banner,
     "nexus-header": lambda: notice(frame("after", "header")),
 }
 
