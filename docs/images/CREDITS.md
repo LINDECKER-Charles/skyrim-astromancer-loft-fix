@@ -11,7 +11,7 @@ light are the same.
 | `street.jpg` | 1920x1080 | the wall in front of the loft from the street, before and with the patch |
 | `door.jpg` | 1920x1080 | the loft door, before and with the patch |
 | `garden.jpg` | 1920x1080 | the garden from above, before and with the patch |
-| `gate.jpg` | 1920x1080 | the gate and the loft door |
+| `gate.jpg` | 1920x1080 | the gate, the paved path and the loft door |
 | `nexus-cover.jpg` | 1920x1080 | the same place, with the title |
 | `banner.jpg` | 1280x400 | the same place, with the title |
 | `nexus-header.jpg` | 1300x372 | the same place |
