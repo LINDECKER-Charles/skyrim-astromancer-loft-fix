@@ -3,7 +3,7 @@
 All notable changes to this patch. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions:
 [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-24
 
 ### Added
 
