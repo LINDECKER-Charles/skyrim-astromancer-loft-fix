@@ -9,7 +9,7 @@ Tout ce qui va dans le formulaire « Upload a mod ». Les textes destinés aux j
 | Champ | Valeur |
 |---|---|
 | Game | Skyrim Special Edition |
-| Mod name | `Astronomer's Loft - JK's Skyrim Garden Gate` |
+| Mod name | `Astronomer's Loft - JK's Skyrim Fix` |
 | Category | *Patches* |
 | Version | `1.1.0` |
 | Language | English |
@@ -30,10 +30,10 @@ En-tête : `docs/images/nexus-header.jpg`. Galerie, dans l'ordre :
 
 | # | Image | Légende |
 |---|---|---|
-| 1 | `nexus-cover.jpg` (principale) | Garden Gate: a gate in front of Astronomer's Loft in JK's Skyrim. |
-| 2 | `street.jpg` | Illustration: seen from the street, before and with the patch. |
-| 3 | `door.jpg` | Illustration: the loft door, before and with the patch. |
-| 4 | `garden.jpg` | Illustration: the garden from above, before and with the patch. |
+| 1 | `nexus-cover.jpg` (principale) | Astronomer's Loft - JK's Skyrim Fix: a gate in front of the loft door. |
+| 2 | `street.jpg` | Illustration: seen from the street, before and with the fix. |
+| 3 | `door.jpg` | Illustration: the loft door, before and with the fix. |
+| 4 | `garden.jpg` | Illustration: the garden from above, before and with the fix. |
 | 5 | `gate.jpg` | Illustration: the gate, the paved path and the loft door. |
 
 Une capture en jeu remplace le rendu du même sujet, et sa légende perd « Illustration: ».

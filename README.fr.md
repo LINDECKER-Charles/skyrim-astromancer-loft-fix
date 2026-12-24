@@ -1,13 +1,13 @@
-<p align="center"><img src="docs/images/banner.jpg" alt="Astronomer's Loft - JK's Skyrim Garden Gate" width="100%"></p>
+<p align="center"><img src="docs/images/banner.jpg" alt="Astronomer's Loft - JK's Skyrim Fix" width="100%"></p>
 
-# Astronomer's Loft - JK's Skyrim Garden Gate
+# Astronomer's Loft - JK's Skyrim Fix
 
 [English](README.md) | **Français**
 
 [![CI](https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/actions/workflows/ci.yml/badge.svg)](https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/actions/workflows/ci.yml)
 [![Licence : GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](LICENSE)
 
-Un patch de compatibilité pour Skyrim Special Edition entre deux mods :
+Un correctif de compatibilité pour Skyrim Special Edition entre deux mods :
 
 - [Astronomer's Loft](https://www.nexusmods.com/skyrimspecialedition/mods/38059) d'aureoy, un petit logement au-dessus du
   Chaudron d'Arcadia à Blancherive, dont la porte se trouve dehors, derrière la boutique ;
@@ -17,8 +17,8 @@ Un patch de compatibilité pour Skyrim Special Edition entre deux mods :
 Avec les deux, il faut contourner la maison jusqu'au seul portillon, traverser tout le jardin et trouver une porte cachée
 derrière les plantes. Ce patch ouvre **un portillon dans le mur, juste en face de la porte du loft**.
 
-![Illustration : le mur devant le loft, avant et avec le patch.](docs/images/street.jpg)
-*Illustration : vu de la rue, avant et avec le patch.*
+![Illustration : le mur devant le loft, avant et avec le correctif.](docs/images/street.jpg)
+*Illustration : vu de la rue, avant et avec le correctif.*
 
 ## Ce qu'il fait
 
@@ -29,8 +29,8 @@ derrière les plantes. Ce patch ouvre **un portillon dans le mur, juste en face 
   reviennent au milieu. Ils restent retirés.
 - Laisse passer les compagnons : le navmesh que le mur coupait est rouvert au niveau du portillon.
 
-![Illustration : la porte du loft, avant et avec le patch.](docs/images/door.jpg)
-*Illustration : la porte du loft, avant et avec le patch.*
+![Illustration : la porte du loft, avant et avec le correctif.](docs/images/door.jpg)
+*Illustration : la porte du loft, avant et avec le correctif.*
 
 Un seul plugin léger (drapeau ESL, aucun emplacement utilisé), uniquement des objets du jeu, aucun script, aucun nouvel
 asset. Rien n'est supprimé.

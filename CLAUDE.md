@@ -1,4 +1,4 @@
-# Astronomer's Loft - JK's Skyrim Garden Gate — brief projet
+# Astronomer's Loft - JK's Skyrim Fix — brief projet
 
 Patch de compatibilité Skyrim SE entre **Astronomer's Loft** (aureoy, Nexus SE **38059**, `loftattic.esp` 1.3) et
 **JK's Skyrim** (jkrojmal, Nexus SE **6289**, `JKs Skyrim.esp` 1.7) : un `AstronomersLoftGardenGate.esp` flaggé ESL, sans

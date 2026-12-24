@@ -1,13 +1,13 @@
-<p align="center"><img src="docs/images/banner.jpg" alt="Astronomer's Loft - JK's Skyrim Garden Gate" width="100%"></p>
+<p align="center"><img src="docs/images/banner.jpg" alt="Astronomer's Loft - JK's Skyrim Fix" width="100%"></p>
 
-# Astronomer's Loft - JK's Skyrim Garden Gate
+# Astronomer's Loft - JK's Skyrim Fix
 
 **English** | [Français](README.fr.md)
 
 [![CI](https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/actions/workflows/ci.yml/badge.svg)](https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 
-A compatibility patch for Skyrim Special Edition between two mods:
+A compatibility fix for Skyrim Special Edition between two mods:
 
 - [Astronomer's Loft](https://www.nexusmods.com/skyrimspecialedition/mods/38059) by aureoy, a small player home above
   Arcadia's Cauldron in Whiterun, entered by an outside door behind the shop;
@@ -17,8 +17,8 @@ A compatibility patch for Skyrim Special Edition between two mods:
 With both, the way to your home goes around the house to the only gate, through the whole garden, to a door hidden behind
 plants. This patch opens **a gate in the wall, right in front of the loft door**.
 
-![Illustration: the wall in front of the loft, before and with the patch.](docs/images/street.jpg)
-*Illustration: seen from the street, before and with the patch.*
+![Illustration: the wall in front of the loft, before and with the fix.](docs/images/street.jpg)
+*Illustration: seen from the street, before and with the fix.*
 
 ## What it does
 
@@ -29,8 +29,8 @@ plants. This patch opens **a gate in the wall, right in front of the loft door**
   of it. They stay out.
 - Lets followers use the gate: the part of the navmesh that the wall cut is open again there.
 
-![Illustration: the loft door, before and with the patch.](docs/images/door.jpg)
-*Illustration: the loft door, before and with the patch.*
+![Illustration: the loft door, before and with the fix.](docs/images/door.jpg)
+*Illustration: the loft door, before and with the fix.*
 
 One light plugin (ESL flag, no load order slot), only vanilla objects, no script, no new asset. Nothing is deleted.
 

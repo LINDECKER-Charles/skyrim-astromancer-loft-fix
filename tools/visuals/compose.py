@@ -3,8 +3,8 @@
 
     python -I tools/visuals/compose.py [--only street,door] [--out DIR]
 
-Needs Pillow. The texts follow those of the Thieves Guild Trophy Placeholders pictures. FACE names another variable font
-than Bahnschrift, with the same styles.
+Needs Pillow. The texts have the layout of the Thieves Guild Trophy Placeholders pictures: same font, sizes, places and
+colours. FACE names another variable font than Bahnschrift, with the same styles.
 """
 import argparse
 import os
@@ -18,10 +18,12 @@ OUT = ROOT / "docs" / "images"
 
 FACE = os.environ.get("FACE", "bahnschrift.ttf")
 LIGHT, BOLD = "Light Condensed", "SemiBold Condensed"
-WHITE, GREY, CREAM, INK = (238, 238, 232), (186, 190, 192), (226, 214, 184), (8, 10, 12)
+WHITE, GREY, GLASS, INK = (238, 238, 232), (186, 190, 192), (170, 214, 240), (8, 10, 12)
+CREAM = (226, 214, 184)
 
 NOTICE = "Rendered in Blender from the files of the game and of the mods, not an in-game screenshot"
-TITLE = "Garden Gate"
+TITLE = ("Astronomer's Loft", "JK's Skyrim Fix")
+PITCH = "A gate in the wall. A paved path to the door."
 GAP = 12
 
 
@@ -74,27 +76,25 @@ class Picture:
         self.fill(colour, mask)
         return total
 
-    def mark(self, motif, middle, height):
-        """A cream motif over a soft halo, drawn on a 1000-unit square, then reduced."""
+    def mark(self, motif, middle, height, colour=CREAM):
+        """A motif over a soft halo, drawn on a 1000-unit square, then reduced."""
         drawn = Image.new("L", (1000, 1000))
         motif(ImageDraw.Draw(drawn))
         mask = Image.new("L", self.size)
         mask.paste(drawn.resize((height, height), Image.Resampling.LANCZOS), [round(v - height / 2) for v in middle])
         self.halo(mask, height / 16)
-        self.fill(CREAM, mask)
+        self.fill(colour, mask)
 
     def rule(self, x, y, width):
         """A thin line that fades at its right end."""
         fade = Image.linear_gradient("L").rotate(-90).resize((round(width), 3))
-        self.image.paste(Image.new("RGB", fade.size, CREAM), (round(x), round(y)), fade)
+        self.image.paste(Image.new("RGB", fade.size, GLASS), (round(x), round(y)), fade)
 
-    def caption(self, left, title, line, motif=None):
+    def caption(self, left, title, line, motif, colour=CREAM):
         height = self.size[1]
-        if motif:
-            self.mark(motif, (left + 46, height - 102), 116)
-            left += 122
-        self.text((left, height - 118), title, 60, style=BOLD, spacing=0.02)
-        self.text((left, height - 66), line, 34, GREY)
+        self.mark(motif, (left + 112, height - 108), 124, colour)
+        self.text((left + 172, height - 118), title, 60, style=BOLD, spacing=0.02)
+        self.text((left + 172, height - 66), line, 34, GREY)
 
     def finish(self):
         width, height = self.size
@@ -108,52 +108,33 @@ def star(pen, x, y, radius):
                  (x, y + radius), (x - waist, y + waist), (x - radius, y), (x - waist, y - waist)], fill=255)
 
 
+def arch(pen):
+    """The outline of a gateway, as wide for its height as the mark of the Thieves Guild pictures."""
+    pen.arc((210, 0, 790, 580), 180, 360, fill=255, width=36)
+    for x in (228, 772):
+        pen.line((x, 285, x, 1000), fill=255, width=36)
+
+
 def gate(pen):
-    """The mark of the patch: a gateway with a star in it."""
-    pen.arc((190, 50, 810, 670), 180, 360, fill=255, width=40)
-    for x in (210, 790):
-        pen.line((x, 355, x, 950), fill=255, width=40)
-        pen.line((x - 90, 950, x + 90, 950), fill=255, width=40)
-    star(pen, 500, 480, 185)
+    """The mark of the fix: a gateway with a star in it."""
+    arch(pen)
+    star(pen, 500, 470, 190)
 
 
-def telescope(pen):
-    for start, end, width in (((270, 585), (440, 487), 75), ((410, 505), (700, 338), 125), ((715, 330), (745, 312), 165)):
-        pen.line((*start, *end), fill=255, width=width)
-    for foot in (320, 470, 620):
-        pen.line((470, 520, foot, 800), fill=255, width=28)
-    for x, y, radius in ((330, 300, 85), (510, 215, 50), (750, 570, 50)):
-        star(pen, x, y, radius)
-
-
-def village(pen):
-    for x in (255, 745):
-        pen.polygon([(x - 85, 740), (x - 85, 600), (x, 490), (x + 85, 600), (x + 85, 740)], fill=255)
-        pen.line((x - 125, 625, x + 18, 440), fill=255, width=26)
-        pen.line((x + 125, 625, x - 18, 440), fill=255, width=26)
-    pen.polygon([(350, 740), (350, 520), (500, 335), (650, 520), (650, 740)], fill=255, outline=0, width=12)
-    pen.polygon([(445, 740), (445, 600), (500, 555), (555, 600), (555, 740)], fill=0)
-    pen.line((285, 565, 535, 235), fill=255, width=42)
-    pen.line((715, 565, 465, 235), fill=255, width=42)
-    pen.line((150, 755, 850, 755), fill=255, width=26)
-
-
-# Emblems drawn for this patch: neither mod has a logo, and the pictures of their pages belong to their authors.
-MODS = (("Astronomer's Loft", telescope), ("JK's Skyrim", village))
-
-
-def ringed(motif):
-    def drawn(pen):
-        motif(pen)
-        pen.ellipse((20, 20, 980, 980), outline=255, width=30)
-    return drawn
+def wall(pen):
+    """The same gateway, walled up."""
+    arch(pen)
+    for y in (290, 520, 750, 982):
+        pen.line((228, y, 772, y), fill=255, width=36)
+    for x, y in ((500, 520), (410, 290), (590, 290), (410, 750), (590, 750)):
+        pen.line((x, y, x, y + 230), fill=255, width=36)
 
 
 CAPTIONED = [(0, 0), (0.7, 0), (1, 225)]
 
 
 def compare(shot, before, after):
-    """The same view twice. Only the side with the patch carries its mark."""
+    """The same view twice, each with its caption."""
     views = frame("before", shot), frame("after", shot)
     right = views[0].width + GAP
     image = Image.new("RGB", (right + views[1].width, views[0].height), INK)
@@ -161,36 +142,34 @@ def compare(shot, before, after):
     image.paste(views[1], (right, 0))
     picture = Picture(image)
     picture.shade(CAPTIONED)
-    picture.caption(60, "Before", before)
-    picture.caption(right + 60, "With the patch", after, gate)
+    picture.caption(0, "Before", before, wall, GREY)
+    picture.caption(right, "With the fix", after, gate)
     return picture.finish()
 
 
 def captioned(shot, title, line):
     picture = Picture(frame("after", shot))
     picture.shade(CAPTIONED)
-    picture.caption(66, title, line, gate)
+    picture.caption(0, title, line, gate)
     return picture.finish()
 
 
-def titled(shot, scale, top, shade, sigil=0):
-    """The name of the patch on the left, then the two mods it brings together."""
+def titled(shot, scale, top, lines, sigil=0):
+    """The name of the mod on the left, over a shade."""
     picture = Picture(frame("after", shot))
-    picture.shade(shade, horizontal=True)
+    picture.shade([(0, 235), (0.3, 180), (0.56, 0), (1, 0)], horizontal=True)
     left, y = round(76 * scale), top
     if sigil:
-        picture.mark(gate, (left + sigil * 0.4, y - sigil * 0.82), sigil)
+        picture.mark(gate, (left + sigil * 0.29, y - sigil * 0.78), sigil)
     picture.text((left, y), "SKYRIM SPECIAL EDITION", round(27 * scale), GREY, spacing=0.22)
-    y += round(124 * scale)
-    width = picture.text((left, y), TITLE, round(128 * scale), style=BOLD, spacing=0.01)
-    y += round(36 * scale)
+    for words in TITLE:
+        y += round(104 * scale)
+        width = picture.text((left, y), words, round(100 * scale), style=BOLD, spacing=0.01)
+    y += round(34 * scale)
     picture.rule(left, y, width)
-    size = round(78 * scale)
-    y += round(72 * scale)
-    for name, motif in MODS:
-        picture.mark(ringed(motif), (left + size / 2, y), size)
-        picture.text((left + size + round(22 * scale), y), name, round(46 * scale), anchor="lm")
-        y += round(98 * scale)
+    for line in lines:
+        y += round(54 * scale)
+        picture.text((left, y), line, round(38 * scale), WHITE if line == lines[0] else GREY)
     return picture.finish()
 
 
@@ -199,8 +178,8 @@ IMAGES = {
     "door": lambda: compare("door", "The loft door, hidden behind plants", "A clear doorstep"),
     "garden": lambda: compare("garden", "No way in from this side of the garden", "The gate opens in front of the loft door"),
     "gate": lambda: captioned("gate", "A gate to the loft", "A paved path from the street to the door"),
-    "nexus-cover": lambda: titled("gate", 0.98, 372, [(0, 235), (0.26, 190), (0.47, 0), (1, 0)], sigil=170),
-    "banner": lambda: titled("banner", 0.66, 98, [(0, 225), (0.28, 180), (0.5, 0), (1, 0)]),
+    "nexus-cover": lambda: titled("gate", 0.98, 372, [PITCH, "No script, light plugin"], sigil=170),
+    "banner": lambda: titled("banner", 0.66, 98, [PITCH]),
     "nexus-header": lambda: Picture(frame("after", "header")).finish(),
 }
 
