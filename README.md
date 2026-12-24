@@ -23,6 +23,7 @@ plants. This patch opens **a gate in the wall, right in front of the loft door**
 ## What it does
 
 - Adds a garden gate, open by default, between JK's stone pillar and a matching second one.
+- Lays a paved path from the street to the door, in place of a pile of flat rocks.
 - Clears the doorstep: the wheat, the nightshade and the hanging moss no longer take the prompt of the door.
 - Keeps the garden of JK's Skyrim: when Astronomer's Loft loads last, a rock pile and two shrubs come back in the middle
   of it. They stay out.
