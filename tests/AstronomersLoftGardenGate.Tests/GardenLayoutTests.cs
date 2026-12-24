@@ -72,6 +72,13 @@ public sealed class GardenLayoutTests
     }
 
     [Fact]
+    public void Path_rocks_stay_under_the_ground()
+    {
+        // RockPileM01 at the scale of the reference: its top is 29 units over its origin. Lowest point of WRArcadiaBase01: -3415.
+        Assert.True(GardenLayout.Buried[GardenLayout.PathRocks] + 29 < -3415);
+    }
+
+    [Fact]
     public void Paving_runs_from_the_street_to_the_doorstep()
     {
         var (gate, door) = (GardenLayout.Paving[0], GardenLayout.Paving[1]);

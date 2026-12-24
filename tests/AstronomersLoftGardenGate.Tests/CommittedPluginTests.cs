@@ -2,6 +2,7 @@ using System.IO.Compression;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
+using Noggog;
 
 namespace AstronomersLoftGardenGate.Tests;
 
@@ -40,6 +41,23 @@ public sealed class CommittedPluginTests
 
         Assert.Equal(2, problems.Count);
         Assert.Contains(problems, p => p.StartsWith(gate.FormKey.ToString(), StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Verifier_reports_a_reference_that_its_enable_parent_keeps_visible()
+    {
+        var patch = SkyrimMod.CreateFromBinary(new ModPath(PluginPath), SkyrimRelease.SkyrimSE);
+        var references = patch.EnumerateMajorRecords<IPlacedObject>().ToDictionary(r => r.FormKey);
+        var rocks = references[GardenLayout.PathRocks];
+        rocks.Placement!.Position = new P3Float(rocks.Placement.Position.X, rocks.Placement.Position.Y, -3384);
+        var wall = references[GardenLayout.StoneWall];
+        wall.EnableParent = rocks.EnableParent!.DeepCopy();
+
+        var problems = PatchVerifier.CheckContent(patch);
+
+        Assert.Equal(2, problems.Count);
+        Assert.Contains($"{rocks.FormKey}: not buried.", problems);
+        Assert.Contains(problems, p => p.StartsWith($"{wall.FormKey}: follows an enable parent", StringComparison.Ordinal));
     }
 
     [Fact]

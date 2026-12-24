@@ -31,7 +31,13 @@ internal static class PatchBuilder
 
         foreach (var key in GardenLayout.SwitchedOff)
         {
-            Override(key).MajorRecordFlagsRaw |= InitiallyDisabled;
+            var reference = Override(key);
+            reference.MajorRecordFlagsRaw |= InitiallyDisabled;
+            if (GardenLayout.Buried.TryGetValue(key, out var height))
+            {
+                var position = reference.Placement!.Position;
+                reference.Placement.Position = new P3Float(position.X, position.Y, height);
+            }
         }
 
         foreach (var key in GardenLayout.RestoredFromJks)

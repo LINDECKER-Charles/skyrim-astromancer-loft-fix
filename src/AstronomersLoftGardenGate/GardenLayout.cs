@@ -52,6 +52,16 @@ internal static class GardenLayout
     public static IEnumerable<FormKey> SwitchedOff => DoorstepPlants.Append(FencePanel).Append(StoneWall).Append(PathRocks);
 
     /// <summary>
+    /// Heights of the references that are also moved under the ground. A reference with an enable parent takes the state of
+    /// that parent, whatever its own flag: the rock pile follows a marker that is always on. JK's Skyrim buries its own
+    /// rock pile and shrub in the same way.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<FormKey, float> Buried = new Dictionary<FormKey, float>
+    {
+        [PathRocks] = -3500f,
+    };
+
+    /// <summary>
     /// Vanilla references that JK's Skyrim switches off to make room for its garden. Astronomer's Loft carries their
     /// vanilla version and loads after it, which puts them back in the middle of the garden.
     /// </summary>
