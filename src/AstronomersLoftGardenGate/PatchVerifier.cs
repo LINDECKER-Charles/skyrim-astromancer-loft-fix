@@ -44,7 +44,7 @@ internal static class PatchVerifier
             var reference = (IPlacedObjectGetter)records[piece.Key];
             if (reference.Base.FormKey != piece.Base
                 || reference.Placement?.Position != piece.Position
-                || reference.Placement.Rotation.Z != piece.Heading
+                || reference.Placement.Rotation != piece.Rotation
                 || reference.Scale != piece.Scale
                 || reference.IsOpenByDefault != piece.OpenByDefault)
             {
@@ -90,7 +90,7 @@ internal static class PatchVerifier
             var mask = reference.FormKey == GardenLayout.NorthCut.Key ? cut
                 : GardenLayout.SwitchedOff.Contains(reference.FormKey) ? switchedOff
                 : same;
-            if (!reference.Equals(sources.PlacedObject(reference.FormKey, SourceMods.JksSkyrim).Record, mask))
+            if (!reference.Equals(sources.PlacedObject(reference.FormKey, GardenLayout.VersionOf(reference.FormKey)).Record, mask))
             {
                 problems.Add($"{reference.FormKey}: changes more than the layout declares.");
             }

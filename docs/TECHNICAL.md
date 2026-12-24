@@ -26,6 +26,7 @@ IDs without a plugin name belong to `JKs Skyrim.esp`.
 | `0190DC`, `0190DD` | wheat, at the door | switched off |
 | `0190DE` | hanging moss, over the door | switched off |
 | `01909C` | navmesh cut under the wall | shortened to the part north of the gate |
+| `036C23:Skyrim.esm` | flat rocks, on the path | switched off |
 | `021E6A:Skyrim.esm` | rock pile | version of JK's Skyrim (off) |
 | `04D733:Skyrim.esm` | yellow shrub | version of JK's Skyrim (off) |
 | `0011F5:Update.esm` | dead shrub | version of JK's Skyrim (off) |
@@ -33,6 +34,8 @@ IDs without a plugin name belong to `JKs Skyrim.esp`.
 | new `000801` | `WRFenceStrGate01Door01`, gate | added, open by default |
 | new `000802` | `WRFenceBaseSupport01`, stone pillar | added |
 | new `000803` | navmesh cut | copy of `01909C`, for the part south of the gate |
+| new `000804` | `RoadChunkL01`, paving through the gate | added |
+| new `000805` | `RoadChunkL02`, paving up to the doorstep | added |
 
 "Switched off" is the *Initially Disabled* flag: the references still exist, so mods and saves that point to them keep
 working.
@@ -46,8 +49,11 @@ working.
 - The hinge is on the south post and the gate opens inwards, away from the path to the loft door.
 - The ground is the mesh `WRArcadiaBase01`, between -3382 and -3386 there: the cell hides its landscape. The posts stop at
   -3388.
-- The flat rocks between the gate and the door (`036C23:Skyrim.esm`) are vanilla. They rise 16 units at most on the path:
-  characters walk over them, so they stay.
+- The paved path is made of two slabs of the vanilla roads, at half their size. Their rim of dirt goes into the ground;
+  the stones stand out of it by 5 units at most, too low to be a step. The ground climbs by an eighth from the street, then
+  levels out in front of the door: each slab has the slope of its own half.
+- The game turns a reference around Z first, then around the Y and X axes of the world. The slabs that the game lays on its
+  own roads follow the ground with that order, and not with the reverse one.
 
 ## Load order
 

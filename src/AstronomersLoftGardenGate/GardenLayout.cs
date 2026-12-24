@@ -4,7 +4,7 @@ using Noggog;
 namespace AstronomersLoftGardenGate;
 
 /// <summary>A reference the patch adds.</summary>
-internal sealed record NewPiece(FormKey Key, FormKey Base, P3Float Position, float Heading, float Scale, bool OpenByDefault = false);
+internal sealed record NewPiece(FormKey Key, FormKey Base, P3Float Position, P3Float Rotation, float Scale, bool OpenByDefault = false);
 
 /// <summary>A box of JK's Skyrim that cuts the navmesh under the fence, <paramref name="Length"/> units along it.</summary>
 internal sealed record NavmeshCut(FormKey Key, P3Float Position, float Length);
@@ -16,7 +16,8 @@ internal sealed record NavmeshCut(FormKey Key, P3Float Position, float Length);
 /// </summary>
 /// <remarks>
 /// The wall keeps its line. Distances "along" it are in game units from the origin of JK's fence panel, positive towards
-/// the existing stone pillar (north). The loft door faces this line around +15.
+/// the existing stone pillar (north). The loft door faces this line around +15. Distances "across" it are positive towards
+/// the street, negative towards the loft: the doorstep is around -160.
 /// </remarks>
 internal static class GardenLayout
 {
@@ -44,8 +45,11 @@ internal static class GardenLayout
         Jks(0x0190DE), // hanging moss, over the door
     ];
 
-    /// <summary>References that JK's Skyrim switches off and the patch switches off too.</summary>
-    public static IEnumerable<FormKey> SwitchedOff => DoorstepPlants.Append(FencePanel).Append(StoneWall);
+    /// <summary>Vanilla rock pile between the gate and the door, where the paved path goes. Neither mod changes it.</summary>
+    public static readonly FormKey PathRocks = Vanilla(0x036C23);
+
+    /// <summary>References that the patch switches off.</summary>
+    public static IEnumerable<FormKey> SwitchedOff => DoorstepPlants.Append(FencePanel).Append(StoneWall).Append(PathRocks);
 
     /// <summary>
     /// Vanilla references that JK's Skyrim switches off to make room for its garden. Astronomer's Loft carries their
@@ -57,6 +61,9 @@ internal static class GardenLayout
         Vanilla(0x04D733),                       // yellow shrub
         new FormKey(SourceMods.Update, 0x0011F5), // dead shrub
     ];
+
+    /// <summary>Mod whose version of a reference the patch starts from.</summary>
+    public static ModKey VersionOf(FormKey key) => key == PathRocks ? SourceMods.Skyrim : SourceMods.JksSkyrim;
 
     private const double PanelX = 25642.57;
     private const double PanelY = -8739.637;
@@ -86,12 +93,26 @@ internal static class GardenLayout
     /// The gate, its leaf, and a second pillar, twin of JK's. The leaf has its hinge on the south post and opens towards
     /// the garden, away from the path to the loft door.
     /// </summary>
-    public static readonly IReadOnlyList<NewPiece> NewPieces =
+    private static readonly IReadOnlyList<NewPiece> Gate =
     [
-        new(New(0x800), Vanilla(0x06EAAE), AlongWall(GateAlong, GateHeight), PanelHeading, GateScale),
-        new(New(0x801), Vanilla(0x0A88DA), AlongWall(GateAlong, GateHeight), PanelHeading, GateScale, OpenByDefault: true),
-        new(New(0x802), Vanilla(0x0A88CB), AlongWall(SouthPillarAlong, PillarHeight), PillarHeading, PillarScale),
+        new(New(0x800), Vanilla(0x06EAAE), AlongWall(GateAlong, GateHeight), Upright(PanelHeading), GateScale),
+        new(New(0x801), Vanilla(0x0A88DA), AlongWall(GateAlong, GateHeight), Upright(PanelHeading), GateScale, OpenByDefault: true),
+        new(New(0x802), Vanilla(0x0A88CB), AlongWall(SouthPillarAlong, PillarHeight), Upright(PillarHeading), PillarScale),
     ];
+
+    /// <summary>
+    /// The paved path from the street to the loft door: two slabs of the vanilla roads. Their rim of dirt goes into the
+    /// ground, only the stones stand out.
+    /// </summary>
+    public static readonly IReadOnlyList<NewPiece> Paving =
+    [
+        // RoadChunkL01, through the gate.
+        Slab(0x804, Vanilla(0x01812A), along: -28, across: -10, ground: -3382.6, slopeAlong: 0.03, slopeAcross: -0.125, turn: -1.31),
+        // RoadChunkL02, up to the doorstep, where the ground levels out.
+        Slab(0x805, Vanilla(0x01812D), along: 6, across: -100, ground: -3371.5, slopeAlong: 0, slopeAcross: -0.07, turn: 1.83),
+    ];
+
+    public static readonly IReadOnlyList<NewPiece> NewPieces = [.. Gate, .. Paving];
 
     private const float CutHeight = -3372.9866f;
 
@@ -101,8 +122,39 @@ internal static class GardenLayout
     /// <summary>Copy of JK's box for the part south of the gate.</summary>
     public static readonly NavmeshCut SouthCut = new(New(0x803), AlongWall(-148, CutHeight), 106);
 
-    public static P3Float AlongWall(double distance, float height) =>
-        new((float)(PanelX + Math.Sin(PanelHeading) * distance), (float)(PanelY + Math.Cos(PanelHeading) * distance), height);
+    public static P3Float AlongWall(double distance, float height) => At(distance, 0, height);
+
+    /// <summary>A point of the garden, from its distances along and across the wall.</summary>
+    public static P3Float At(double along, double across, double height)
+    {
+        var (sin, cos) = Math.SinCos(PanelHeading);
+        return new((float)(PanelX + (sin * along) + (cos * across)), (float)(PanelY + (cos * along) - (sin * across)), (float)height);
+    }
+
+    private static P3Float Upright(float heading) => new(0, 0, heading);
+
+    /// <summary>Half the size of a slab on the roads, for a path as wide as the gate.</summary>
+    public const float SlabScale = 0.5f;
+
+    /// <summary>How far a slab stands out of the ground: one unit less and the ground covers most of its stones.</summary>
+    private const double SlabLift = 2.5;
+
+    /// <param name="ground">Height of WRArcadiaBase01 under the middle of the slab.</param>
+    /// <param name="slopeAlong">Rise of the slab along the wall, per unit.</param>
+    /// <param name="slopeAcross">Rise of the slab towards the street, per unit.</param>
+    /// <param name="turn">Heading relative to the wall, in radians.</param>
+    private static NewPiece Slab(
+        uint id, FormKey slab, double along, double across, double ground, double slopeAlong, double slopeAcross, double turn)
+    {
+        // The game turns a reference around Z first, then tilts it around the Y and X axes of the world.
+        var (sin, cos) = Math.SinCos(PanelHeading);
+        var east = (slopeAlong * sin) + (slopeAcross * cos);
+        var north = (slopeAlong * cos) - (slopeAcross * sin);
+        var x = -Math.Atan(north);
+        var y = Math.Atan(east * Math.Cos(x));
+        var z = (PanelHeading + turn) % Math.Tau;
+        return new(New(id), slab, At(along, across, ground + SlabLift), new P3Float((float)x, (float)y, (float)z), SlabScale);
+    }
 
     private static FormKey Vanilla(uint id) => new(SourceMods.Skyrim, id);
 

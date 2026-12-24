@@ -23,6 +23,7 @@ derrière les plantes. Ce patch ouvre **un portillon dans le mur, juste en face 
 ## Ce qu'il fait
 
 - Ajoute un portillon, ouvert par défaut, entre le pilier de pierre de JK's et un second pilier identique.
+- Pose un chemin pavé de la rue à la porte, à la place d'un tas de pierres plates.
 - Dégage le seuil : le blé, la belladone et la mousse suspendue ne prennent plus la place de la porte sous le viseur.
 - Préserve le jardin de JK's Skyrim : quand Astronomer's Loft se charge en dernier, un tas de pierres et deux buissons
   reviennent au milieu. Ils restent retirés.
