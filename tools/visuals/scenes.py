@@ -132,6 +132,7 @@ def main():
     ap.add_argument("--jks", help="JKs Skyrim.esp or its mod folder (JKS_SKYRIM)")
     ap.add_argument("--loft", help="loftattic.esp or its mod folder (ASTRONOMERS_LOFT)")
     ap.add_argument("--only", help="comma-separated shot names")
+    ap.add_argument("--scene", choices=("before", "after"), help="one load order only (default: both)")
     ap.add_argument("--skip-export", action="store_true", help="reuse the exported scenes")
     ap.add_argument("--skip-build", action="store_true", help="reuse the assembled scenes too")
     ap.add_argument("--draft", action="store_true", help="768x432, few samples, into work/scenes/drafts/")
@@ -152,6 +153,8 @@ def main():
         scenes["after"] = patch
     else:
         print("no patch under dist/: scene 'after' skipped")
+    if args.scene:
+        scenes = {name: plugin for name, plugin in scenes.items() if name == args.scene}
 
     if not (args.skip_export or args.skip_build):
         run("dotnet build", ["dotnet", "build", EXPORTER, "-c", "Release", "--nologo", "-v", "q"])
