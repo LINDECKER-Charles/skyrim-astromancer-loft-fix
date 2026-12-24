@@ -12,7 +12,8 @@ asset ni script, qui ouvre un portillon dans le mur du jardin d'Arcadia, face à
 - `work/` (gitignoré) contient les copies locales des plugins, les scènes exportées et les rendus.
 - Le plugin est **généré**, jamais édité à la main : `GardenLayout.cs` décrit tout ce qu'il change.
 - Le patch se construit sur l'ordre minimal (masters officiels, JK's, Loft), jamais sur l'ordre d'un joueur.
-- Rien n'est supprimé : « Initially Disabled » seulement. Aucun override de navmesh (`NAVM`, `NAVI`).
+- Rien n'est supprimé : « Initially Disabled » seulement, plus un enfouissement sous le sol pour une référence qui a un parent
+  d'activation (elle suit son parent, pas son drapeau). Aucun override de navmesh (`NAVM`, `NAVI`).
 - Nouveaux FormID entre `0x800` et `0xFFF`, stables d'une version à l'autre.
 - Docs et sources publiques en anglais, `README.fr.md` en français.
 

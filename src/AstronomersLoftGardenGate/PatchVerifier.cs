@@ -64,6 +64,23 @@ internal static class PatchVerifier
         problems.AddRange(GardenLayout.SwitchedOff.Concat(GardenLayout.RestoredFromJks)
             .Where(k => records.TryGetValue(k, out var r) && !((ISkyrimMajorRecordGetter)r).SkyrimMajorRecordFlags.HasFlag(SkyrimMajorRecord.SkyrimMajorRecordFlag.InitiallyDisabled))
             .Select(k => $"{k}: not switched off."));
+
+        foreach (var key in GardenLayout.SwitchedOff.Where(records.ContainsKey))
+        {
+            var reference = (IPlacedObjectGetter)records[key];
+            if (GardenLayout.Buried.TryGetValue(key, out var height))
+            {
+                if (reference.Placement?.Position.Z != height)
+                {
+                    problems.Add($"{key}: not buried.");
+                }
+            }
+            else if (reference.EnableParent is not null)
+            {
+                problems.Add($"{key}: follows an enable parent, its flag does not hide it.");
+            }
+        }
+
         return problems;
     }
 
@@ -73,6 +90,10 @@ internal static class PatchVerifier
         var problems = new List<string>();
         var cut = new PlacedObject.TranslationMask(defaultOn: true) { Placement = false, Primitive = false };
         var switchedOff = new PlacedObject.TranslationMask(defaultOn: true) { MajorRecordFlagsRaw = false, SkyrimMajorRecordFlags = false };
+        var buried = new PlacedObject.TranslationMask(defaultOn: true)
+        {
+            MajorRecordFlagsRaw = false, SkyrimMajorRecordFlags = false, Placement = false,
+        };
         var same = new PlacedObject.TranslationMask(defaultOn: true);
 
         foreach (var reference in patch.EnumerateMajorRecords<IPlacedObjectGetter>())
@@ -88,9 +109,12 @@ internal static class PatchVerifier
             }
 
             var mask = reference.FormKey == GardenLayout.NorthCut.Key ? cut
+                : GardenLayout.Buried.ContainsKey(reference.FormKey) ? buried
                 : GardenLayout.SwitchedOff.Contains(reference.FormKey) ? switchedOff
                 : same;
-            if (!reference.Equals(sources.PlacedObject(reference.FormKey, GardenLayout.VersionOf(reference.FormKey)).Record, mask))
+            var source = sources.PlacedObject(reference.FormKey, GardenLayout.VersionOf(reference.FormKey)).Record;
+            if (!reference.Equals(source, mask)
+                || (GardenLayout.Buried.ContainsKey(reference.FormKey) && !MovedOnlyInHeight(reference.Placement, source.Placement)))
             {
                 problems.Add($"{reference.FormKey}: changes more than the layout declares.");
             }
@@ -111,6 +135,12 @@ internal static class PatchVerifier
 
         return problems;
     }
+
+    private static bool MovedOnlyInHeight(IPlacementGetter? placement, IPlacementGetter? source) =>
+        placement is not null && source is not null
+        && placement.Rotation == source.Rotation
+        && placement.Position.X == source.Position.X
+        && placement.Position.Y == source.Position.Y;
 
     private static IEnumerable<FormKey> ExpectedRecords() =>
         GardenLayout.SwitchedOff

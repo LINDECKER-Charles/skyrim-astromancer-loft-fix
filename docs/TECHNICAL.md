@@ -26,7 +26,7 @@ IDs without a plugin name belong to `JKs Skyrim.esp`.
 | `0190DC`, `0190DD` | wheat, at the door | switched off |
 | `0190DE` | hanging moss, over the door | switched off |
 | `01909C` | navmesh cut under the wall | shortened to the part north of the gate |
-| `036C23:Skyrim.esm` | flat rocks, on the path | switched off |
+| `036C23:Skyrim.esm` | flat rocks, on the path | switched off and buried |
 | `021E6A:Skyrim.esm` | rock pile | version of JK's Skyrim (off) |
 | `04D733:Skyrim.esm` | yellow shrub | version of JK's Skyrim (off) |
 | `0011F5:Update.esm` | dead shrub | version of JK's Skyrim (off) |
@@ -39,6 +39,10 @@ IDs without a plugin name belong to `JKs Skyrim.esp`.
 
 "Switched off" is the *Initially Disabled* flag: the references still exist, so mods and saves that point to them keep
 working.
+
+The flag is not enough for the flat rocks: they have an enable parent, the marker `0BBCF2:Skyrim.esm`, which is always on, and
+a reference takes the state of its parent. They are also moved to -3500, under the ground, as JK's Skyrim does with `021E6A`
+and `04D733`, which have the same kind of parent.
 
 ## Placement
 
@@ -71,5 +75,6 @@ navmesh for characters but do not stop the player. The two boxes around the gate
 ## Checks
 
 `build` always starts from the official masters and the two mods, never from a player's load order. It then reads the plugin
-back: header, masters, exact list of records, and every override compared field by field with the version it comes from. The
-tests run the same check on the committed plugin, plus the clearances between the gate, the pillars and the navmesh cuts.
+back: header, masters, exact list of records, no switched-off reference that an enable parent keeps visible, and every
+override compared field by field with the version it comes from. The tests run the same check on the committed plugin, plus
+the clearances between the gate, the pillars and the navmesh cuts.
