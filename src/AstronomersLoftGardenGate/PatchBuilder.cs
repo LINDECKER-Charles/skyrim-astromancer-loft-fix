@@ -52,7 +52,7 @@ internal static class PatchBuilder
         patch.ModHeader.MasterReferences.SetTo(Masters.Select(m => new MasterReference { Master = m }));
         return patch;
 
-        IPlacedObject Override(FormKey key) => sources.PlacedObject(key, SourceMods.JksSkyrim).GetOrAddAsOverride(patch);
+        IPlacedObject Override(FormKey key) => sources.PlacedObject(key, GardenLayout.VersionOf(key)).GetOrAddAsOverride(patch);
     }
 
     public static void Write(SkyrimMod patch, string path)
@@ -70,7 +70,7 @@ internal static class PatchBuilder
     {
         var reference = new PlacedObject(piece.Key, SkyrimRelease.SkyrimSE)
         {
-            Placement = new Placement { Position = piece.Position, Rotation = new P3Float(0, 0, piece.Heading) },
+            Placement = new Placement { Position = piece.Position, Rotation = piece.Rotation },
             Scale = piece.Scale,
             IsOpenByDefault = piece.OpenByDefault,
         };
