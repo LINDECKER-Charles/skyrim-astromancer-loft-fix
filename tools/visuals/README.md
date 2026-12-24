@@ -15,8 +15,8 @@ Needs:
 - the .NET SDK of `global.json`, Python 3.13 with Pillow;
 - Blender 5.1 (`BLENDER`: path of `blender.exe`) and [PyNifly](https://github.com/BadDogSkyrim/PyNifly) (`PYNIFLY`: folder that
   holds `io_scene_nifly`);
-- `SKYRIM_DATA`, `JKS_SKYRIM` and `ASTRONOMERS_LOFT`, as for `build` (see the contributing guide), but pointing to the full mod
-  folders: their meshes and textures are read too.
+- `SKYRIM_DATA`, `JKS_SKYRIM` and `ASTRONOMERS_LOFT`, as for `build` (see the contributing guide). The two plugins must be in
+  their mod folders: the meshes and textures are read next to them.
 
 | Step | File | Role |
 |---|---|---|

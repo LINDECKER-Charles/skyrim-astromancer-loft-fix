@@ -3,8 +3,8 @@
 
 Usage (from anywhere). Paths are arguments or environment variables:
     --data / SKYRIM_DATA          the game's Data folder
-    --jks / JKS_SKYRIM            mod folder of JK's Skyrim
-    --loft / ASTRONOMERS_LOFT     mod folder of Astronomer's Loft
+    --jks / JKS_SKYRIM            JKs Skyrim.esp in its mod folder, or that folder
+    --loft / ASTRONOMERS_LOFT     loftattic.esp in its mod folder, or that folder
     BLENDER                       blender.exe (5.1)
     PYNIFLY                       folder that holds PyNifly's io_scene_nifly
 
@@ -85,6 +85,11 @@ class Setup:
         path = Path(value)
         return path if path.exists() else sys.exit(f"{variable}: not found: {path}")
 
+    def folder(self, value, variable, what):
+        """Mod folder of a plugin: the meshes and textures are read next to it."""
+        path = self.path(value, variable, what)
+        return path.parent if path.is_file() else path
+
     def plugin(self, folder, name):
         file = folder / name
         return file if file.is_file() else sys.exit(f"no {name} in {folder}")
@@ -97,8 +102,8 @@ class Setup:
 
     def export(self, scene, patch, settings, radius):
         data = self.path(self.args.data, "SKYRIM_DATA", "the game's Data folder")
-        jks = self.path(self.args.jks, "JKS_SKYRIM", "the mod folder of JK's Skyrim")
-        loft = self.path(self.args.loft, "ASTRONOMERS_LOFT", "the mod folder of Astronomer's Loft")
+        jks = self.folder(self.args.jks, "JKS_SKYRIM", "JKs Skyrim.esp, in its mod folder")
+        loft = self.folder(self.args.loft, "ASTRONOMERS_LOFT", "loftattic.esp, in its mod folder")
         plugins = [self.plugin(data, m) for m in MASTERS]
         plugins += [self.plugin(jks, "JKs Skyrim.esp"), self.plugin(loft, "loftattic.esp")]
         assets = [loft, jks]  # later in the load order wins
@@ -124,8 +129,8 @@ class Setup:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", help="Skyrim Data folder (SKYRIM_DATA)")
-    ap.add_argument("--jks", help="JK's Skyrim mod folder (JKS_SKYRIM)")
-    ap.add_argument("--loft", help="Astronomer's Loft mod folder (ASTRONOMERS_LOFT)")
+    ap.add_argument("--jks", help="JKs Skyrim.esp or its mod folder (JKS_SKYRIM)")
+    ap.add_argument("--loft", help="loftattic.esp or its mod folder (ASTRONOMERS_LOFT)")
     ap.add_argument("--only", help="comma-separated shot names")
     ap.add_argument("--skip-export", action="store_true", help="reuse the exported scenes")
     ap.add_argument("--skip-build", action="store_true", help="reuse the assembled scenes too")
