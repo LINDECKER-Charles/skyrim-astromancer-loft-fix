@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- xunit.v3 test projects are executables. -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>AstronomersLoftGardenGate.Tests</RootNamespace>
+    <!-- CA1515: xunit discovers public test classes only; CA1707: readable snake_case test names. -->
+    <NoWarn>$(NoWarn);CA1515;CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AstronomersLoftGardenGate\AstronomersLoftGardenGate.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\dist\AstronomersLoftGardenGate.esp" Link="dist\AstronomersLoftGardenGate.esp" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>
