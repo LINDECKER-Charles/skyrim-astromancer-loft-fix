@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Astronomer's Loft (the player home)
+    url: https://www.nexusmods.com/skyrimspecialedition/mods/38059
+    about: Issues with the loft itself, not with this patch.
+  - name: JK's Skyrim (the city overhaul)
+    url: https://www.nexusmods.com/skyrimspecialedition/mods/6289
+    about: Issues with the city itself, not with this patch.

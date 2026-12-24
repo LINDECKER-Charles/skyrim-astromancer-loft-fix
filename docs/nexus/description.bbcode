@@ -1,0 +1,50 @@
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/main/docs/images/nexus-cover.jpg[/img][/center]
+
+[b]Garden Gate[/b] is a compatibility patch between [url=https://www.nexusmods.com/skyrimspecialedition/mods/38059]Astronomer's Loft[/url] by aureoy and [url=https://www.nexusmods.com/skyrimspecialedition/mods/6289]JK's Skyrim[/url] by jkrojmal and Teabag86.
+
+The loft is entered by a door behind Arcadia's Cauldron, in Whiterun. JK's Skyrim turns that spot into a walled garden: to get home, you go around the house to the only gate, cross the whole garden, and look for a door hidden behind plants. This patch opens a gate in the wall, right in front of the loft door.
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/main/docs/images/street.jpg[/img]
+[i]Illustration: seen from the street, before and with the patch.[/i][/center]
+
+[size=5][b]What it does[/b][/size]
+[list]
+[*]Adds a garden gate, open by default, between JK's stone pillar and a matching second one.
+[*]Clears the doorstep: the wheat, the nightshade and the hanging moss no longer take the prompt of the door.
+[*]Keeps the garden of JK's Skyrim: when Astronomer's Loft loads last, a rock pile and two shrubs come back in the middle of it. They stay out.
+[*]Lets followers use the gate: the part of the navmesh that the wall cut is open again there.
+[/list]
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/main/docs/images/door.jpg[/img]
+[i]Illustration: the loft door, before and with the patch.[/i][/center]
+
+One light plugin (ESL flag, no load order slot), only vanilla objects, no script, no new asset. Nothing is deleted.
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/main/docs/images/garden.jpg[/img]
+[i]Illustration: the garden from above, before and with the patch.[/i][/center]
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/6289]JK's Skyrim[/url] 1.7, all in one (JKs Skyrim.esp)
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/38059]Astronomer's Loft[/url] 1.3, main file (loftattic.esp)
+[/list]
+Not covered: JK's Whiterun (the standalone version) and the Open Cities version of the loft.
+
+[size=5][b]Installation[/b][/size]
+Install with your mod manager and load AstronomersLoftGardenGate.esp after both mods. LOOT and the mod managers do it on their own. The patch has no script: it can be added to a save in progress, and removed the same way.
+
+[size=5][b]Compatibility[/b][/size]
+[list]
+[*]Mods that change the same corner of Whiterun: load this patch after them.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/97835]Astronomer's Loft - JKs Skyrim Patch[/url] by schlechtwettersusi solves the same problem in its own way. Use one or the other, not both.
+[*]Followers enter the loft through a navmesh link that Astronomer's Loft adds. A mod that replaces the navmesh of the district after it, such as Immersive Citizens - AI Overhaul, removes that link, which can keep followers from walking in by themselves. This patch leaves navmeshes alone: it neither causes nor fixes it.
+[/list]
+
+[size=5][b]Bug reports[/b][/size]
+Use the Bugs tab or the [url=https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/issues/new/choose]GitHub issues[/url], with your load order and a screenshot of the garden. If something is in the way, open the console, click it and copy its ID.
+
+[size=5][b]Credits and source[/b][/size]
+[list]
+[*][b]aureoy[/b]: Astronomer's Loft.
+[*][b]jkrojmal[/b] and [b]Teabag86[/b]: JK's Skyrim.
+[/list]
+No file of theirs is included. The pictures are renders made in Blender from the installed game and mods, not in-game screenshots. The plugin is generated and checked by an open-source tool: [url=https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix]github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix[/url]. The [url=https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/blob/main/docs/TECHNICAL.md]technical notes[/url] list every reference it changes.

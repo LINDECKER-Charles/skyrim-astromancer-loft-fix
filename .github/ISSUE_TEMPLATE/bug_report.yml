@@ -1,0 +1,40 @@
+name: Bug report
+description: The gate is missing or blocked, or the patch breaks something
+labels: [bug]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: This patch, Astronomer's Loft, JK's Skyrim and the game.
+      placeholder: patch 1.0.0, loft 1.3, JK's Skyrim 1.7, game 1.6.1170
+    validations:
+      required: true
+  - type: textarea
+    id: load-order
+    attributes:
+      label: Load order
+      description: "Position of `JKs Skyrim.esp`, `loftattic.esp` and `AstronomersLoftGardenGate.esp`, and any other mod that changes Whiterun."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Expected result and actual result. A screenshot of the garden helps.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Object in the way, if any
+      description: "Open the console, click the object and copy the ID shown at the top of the screen."
+  - type: dropdown
+    id: save
+    attributes:
+      label: Save
+      options:
+        - Patch present from the start
+        - Patch added to an existing save
+    validations:
+      required: true

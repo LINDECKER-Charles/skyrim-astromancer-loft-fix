@@ -1,2 +1,9 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+
+# Plugins are binary: never normalize line endings
+*.esp binary
+*.jpg binary
+*.png binary
+
+# Shell scripts run under bash: LF on every checkout
+*.sh text eol=lf
