@@ -1,0 +1,12 @@
+{
+  "export": {"worldspace": "WhiterunWorld", "centre": [25600, -8950], "radius": 1600},
+  "sky": {"sun": [112, 34], "sunStrength": 5.0, "exposure": 1.1, "sunColour": [1.0, 0.88, 0.7], "sunAngle": 2.5, "cloudCover": 0.5},
+  "shots": [
+    {"name": "street", "camera": [25928, -8566, -3258], "target": [25612, -8792, -3300], "lens": 22, "size": [954, 1080]},
+    {"name": "door", "camera": [25668, -8752, -3262], "target": [25478, -8818, -3296], "lens": 20, "size": [954, 1080], "exposure": 1.7},
+    {"name": "garden", "camera": [25800, -8640, -2960], "target": [25618, -8806, -3380], "lens": 26, "size": [954, 1080]},
+    {"name": "gate", "scenes": ["after"], "camera": [25900, -8600, -3262], "target": [25580, -8800, -3298], "lens": 24},
+    {"name": "banner", "scenes": ["after"], "camera": [25925, -8575, -3262], "target": [25700, -8790, -3275], "lens": 19, "size": [1280, 400]},
+    {"name": "header", "scenes": ["after"], "camera": [25925, -8575, -3262], "target": [25610, -8790, -3275], "lens": 20, "size": [1300, 372]}
+  ]
+}
