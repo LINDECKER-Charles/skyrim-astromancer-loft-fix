@@ -3,7 +3,7 @@
 Everything happens in one exterior cell, `WhiterunPlainsDistrict02` (`01A277:Skyrim.esm`, worldspace `WhiterunWorld`),
 behind Arcadia's Cauldron. `src/AstronomersLoftGardenGate/GardenLayout.cs` is the source of all the values below.
 
-![Illustration: the garden from above, before and with the patch.](images/garden.jpg)
+![Illustration: the garden from above, before and with the fix.](images/garden.jpg)
 
 ## Why the door is hard to reach
 

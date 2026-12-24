@@ -3,6 +3,12 @@
 All notable changes to this patch. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions:
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The mod is now called "Astronomer's Loft - JK's Skyrim Fix". The plugin keeps its file name, AstronomersLoftGardenGate.esp: saves are not affected.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
