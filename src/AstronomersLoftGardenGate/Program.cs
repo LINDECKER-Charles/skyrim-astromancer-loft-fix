@@ -38,7 +38,7 @@ try
                 return failure;
             }
 
-            Console.WriteLine(ReleasePackager.Package(plugin, "artifacts"));
+            Console.WriteLine(ReleasePackager.Package(plugin, Path.Combine("docs", "images", "banner.jpg"), "artifacts"));
             return 0;
 
         case ["version"]:
