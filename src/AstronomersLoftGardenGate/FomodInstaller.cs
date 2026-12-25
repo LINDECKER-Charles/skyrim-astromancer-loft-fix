@@ -17,7 +17,7 @@ internal static class FomodInstaller
     public const string BannerPath = "fomod/images/banner.jpg";
 
     private const string ModName = "Astronomer's Loft - JK's Skyrim Fix";
-    private const string Author = "ShirouEmiya2420";
+    private const string Author = "HexAnti";
     private const string Website = "https://www.nexusmods.com/skyrimspecialedition/mods/204917";
     private const string Summary = "A gate and a paved path in front of Astronomer's Loft in JK's Skyrim. Requires both mods.";
     private const string ThanksOption = "Thanks";

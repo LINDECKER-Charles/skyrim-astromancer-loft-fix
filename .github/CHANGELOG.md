@@ -5,6 +5,12 @@ All notable changes to this patch. Format: [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-25
+
+### Fixed
+
+- The installer names HexAnti as the author of the mod. The installed files are unchanged.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added
@@ -48,6 +54,7 @@ All notable changes to this patch. Format: [Keep a Changelog](https://keepachang
 - The rock pile, the yellow shrub and the dead shrub that JK's Skyrim removes from its garden stay removed when
   Astronomer's Loft loads after it.
 
+[1.2.1]: https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/releases/tag/v1.2.1
 [1.2.0]: https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/releases/tag/v1.2.0
 [1.1.1]: https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/releases/tag/v1.1.1
 [1.1.0]: https://github.com/LINDECKER-Charles/skyrim-astromancer-loft-fix/releases/tag/v1.1.0

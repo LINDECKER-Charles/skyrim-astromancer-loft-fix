@@ -6,7 +6,7 @@ namespace AstronomersLoftGardenGate;
 internal static class PatchInfo
 {
     /// <summary>Only source of the version: archive name, git tag and changelog section.</summary>
-    public const string Version = "1.2.0";
+    public const string Version = "1.2.1";
 
     public const string Description =
         "Garden gate in front of Astronomer's Loft in JK's Skyrim. Load after JKs Skyrim.esp and loftattic.esp.";
