@@ -61,15 +61,21 @@ public sealed class CommittedPluginTests
     }
 
     [Fact]
-    public void Archive_holds_only_the_plugin_at_its_root()
+    public void Archive_holds_the_plugin_at_its_root_and_the_installer()
     {
         var output = Directory.CreateTempSubdirectory("algg-");
         try
         {
-            var archive = ReleasePackager.Package(PluginPath, output.FullName);
+            var banner = Path.Combine(output.FullName, "banner.jpg");
+            Assert.Throws<PatchException>(() => ReleasePackager.Package(PluginPath, banner, output.FullName));
+            File.WriteAllText(banner, "banner");
+
+            var archive = ReleasePackager.Package(PluginPath, banner, output.FullName);
 
             using var zip = ZipFile.OpenRead(archive);
-            Assert.Equal([PatchInfo.Key.FileName.String], zip.Entries.Select(e => e.FullName));
+            Assert.Equal(
+                [PatchInfo.Key.FileName.String, FomodInstaller.InfoPath, FomodInstaller.ModuleConfigPath, FomodInstaller.BannerPath],
+                zip.Entries.Select(e => e.FullName));
             Assert.Equal(new FileInfo(PluginPath).Length, zip.Entries[0].Length);
             Assert.EndsWith($"  {Path.GetFileName(archive)}\n", File.ReadAllText(Path.Combine(output.FullName, "SHA256SUMS.txt")), StringComparison.Ordinal);
         }

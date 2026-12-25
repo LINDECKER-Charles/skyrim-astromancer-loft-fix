@@ -50,6 +50,9 @@ Not covered: JK's Whiterun (the standalone version) and the Open Cities version 
 2. Load `AstronomersLoftGardenGate.esp` after `JKs Skyrim.esp` and `loftattic.esp`. LOOT and the mod managers do it on
    their own.
 
+MO2 and Vortex open a small installer with the banner of the mod and a single *Thanks* option, ticked and locked: there is
+nothing to choose, just confirm.
+
 It has no script: it can be added to a save in progress, and removed the same way.
 
 ## Compatibility
