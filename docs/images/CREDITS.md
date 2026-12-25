@@ -15,11 +15,13 @@ light are the same.
 | `nexus-cover.jpg` | 1920x1080 | the same place, with the name of the mod |
 | `banner.jpg` | 1280x400 | the same place, with the name of the mod |
 | `nexus-header.jpg` | 1300x372 | the same place |
+| `emblem.png` | 900x900 | the emblem of the fix, transparent background |
+| `emblem-before.png` | 900x900 | the same in dull grey, for the "before" views |
 
 Differences with the game: light, sky and weather are those of the renderer, there is no grass and there are no characters.
 
-The emblems, a gateway with a star and the same gateway walled up, were drawn for this fix. They are not logos of Astronomer's
-Loft nor of JK's Skyrim.
+The emblem, an armillary sphere around a star, was modelled for this fix by [`emblem.py`](../../tools/visuals/emblem.py), without
+any file of the game or of the mods. It is not a logo of Astronomer's Loft nor of JK's Skyrim.
 
 No file of the game or of the mods is in this repository, not even in converted form: the tools copy what they need into the
 gitignored `work/` folder. The meshes and textures shown belong to Bethesda Game Studios and to their authors. Skyrim is a
