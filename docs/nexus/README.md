@@ -11,7 +11,7 @@ Tout ce qui va dans le formulaire « Upload a mod ». Les textes destinés aux j
 | Game | Skyrim Special Edition |
 | Mod name | `Astronomer's Loft - JK's Skyrim Fix` |
 | Category | *Patches* |
-| Version | `1.2.0` |
+| Version | `1.2.1` |
 | Language | English |
 | Adult content | non |
 | Brief overview | `summary.txt` (350 caractères au plus) |
@@ -21,8 +21,8 @@ Tout ce qui va dans le formulaire « Upload a mod ». Les textes destinés aux j
 
 ## Fichier
 
-`AstronomersLoftGardenGate-1.2.0.zip`, pris sur la release GitHub `v1.2.0` et contrôlé avec `SHA256SUMS.txt`. Catégorie
-*Main*, version `1.2.0`, description : `file-description.txt`.
+`AstronomersLoftGardenGate-1.2.1.zip`, pris sur la release GitHub `v1.2.1` et contrôlé avec `SHA256SUMS.txt`. Catégorie
+*Main*, version `1.2.1`, description : `file-description.txt`.
 
 ## Images
 
