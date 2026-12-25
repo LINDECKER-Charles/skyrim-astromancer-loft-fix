@@ -6,6 +6,10 @@ game and mods, then captioned. Two commands:
     python -I tools/visuals/scenes.py       # export both load orders, assemble them, render the shots into work/scenes/frames/
     python -I tools/visuals/compose.py      # labels and titles, into docs/images/
 
+The emblem on them is modelled apart, and its two renders are in the repository:
+
+    blender -b --factory-startup --python-exit-code 3 --python tools/visuals/emblem.py -- docs/images
+
 `scenes.py --draft` renders small and quick into `work/scenes/drafts/`; `--only street,door` limits the shots,
 `--scene before` the load orders; `--skip-export` and `--skip-build` reuse what is in `work/`; `--threads N` and
 `--device gpu` change the load on the machine.
@@ -23,6 +27,7 @@ Needs:
 |---|---|---|
 | 1 | `SceneExport/` | resolves the references and the landscape of an area over a load order, copies the meshes and textures they name into `work/` |
 | 2 | `scene3d.py` | run by Blender: assembles the scene, opens the doors that are open by default, renders the shots |
+| | `emblem.py` | run by Blender, only when the emblem changes: models it and renders `docs/images/emblem*.png` |
 | 3 | `compose.py` | before / with the fix, titles, "not an in-game screenshot" notice |
 
 `shots.json` holds the area, the sun and the cameras, in game units. A shot with `"scenes": ["after"]` is rendered with the
